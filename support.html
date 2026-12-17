@@ -72,27 +72,29 @@
     <h2 id="contact">Contact Support</h2>
     <div class="form-card">
       <p style="margin-top:0;color:var(--muted);font-size:14px;">Send a message directly to the KomaBook support team. Include an optional reply email if you would like a response.</p>
-      <form id="support-form" novalidate>
-        <label for="category">Topic</label>
-        <select id="category" name="category" required>
-          <option value="book_issue">Book Generation or Export Issue</option>
-          <option value="billing_credits">Book Credits &amp; Purchases</option>
-          <option value="account_deletion">Account &amp; Privacy Request</option>
-          <option value="content_report">Safety / Content Report</option>
-          <option value="general">General Question</option>
+      <form id="support-form" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="22474bc3-3b7b-4eb6-ac8c-f58f72166434" />
+        <input type="hidden" name="from_name" value="KomaBook Support" />
+        <input type="hidden" name="app" value="KomaBook (iOS)" />
+        <input type="checkbox" name="botcheck" style="display:none;" tabindex="-1" autocomplete="off" />
+
+        <label for="email">Your Email (so we can reply)</label>
+        <input id="email" name="email" type="email" required autocomplete="email" placeholder="you@example.com" />
+
+        <label for="topic">Topic</label>
+        <select id="topic" name="topic" required>
+          <option value="Book Generation or Export Issue">Book Generation or Export Issue</option>
+          <option value="Book Credits & Purchases">Book Credits &amp; Purchases</option>
+          <option value="Account & Privacy Request">Account &amp; Privacy Request</option>
+          <option value="Safety / Content Report">Safety / Content Report</option>
+          <option value="General Question">General Question</option>
         </select>
+
+        <label for="subject-input">Subject</label>
+        <input id="subject-input" type="text" required maxlength="140" placeholder="Short summary" />
 
         <label for="message">How can we help?</label>
         <textarea id="message" name="message" required minlength="8" maxlength="2500" placeholder="Describe your issue or question..."></textarea>
-
-        <label for="reply_email">Optional Reply Email</label>
-        <input id="reply_email" name="reply_email" type="email" autocomplete="email" placeholder="you@example.com" />
-
-        <!-- Honeypot spam trap: must remain empty -->
-        <div class="hp-field" aria-hidden="true">
-          <label for="website">Website</label>
-          <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
-        </div>
 
         <button id="submit-btn" type="submit">Send Support Message</button>
         <div id="form-status" role="status" aria-live="polite"></div>
@@ -101,9 +103,6 @@
   </div>
 
   <script>
-    // Update SUPABASE_URL after deploying the komabook-prod Supabase project
-    const SUPPORT_ENDPOINT = window.KOMABOOK_SUPPORT_ENDPOINT || "https://YOUR_PROJECT_REF.supabase.co/functions/v1/support-contact";
-
     const form = document.getElementById("support-form");
     const statusEl = document.getElementById("form-status");
     const submitBtn = document.getElementById("submit-btn");
@@ -112,39 +111,30 @@
       e.preventDefault();
       statusEl.textContent = "";
       statusEl.className = "";
-
-      const payload = {
-        category: document.getElementById("category").value,
-        message: document.getElementById("message").value.trim(),
-        reply_email: document.getElementById("reply_email").value.trim(),
-        website: document.getElementById("website").value.trim(),
-      };
-
-      if (payload.message.length < 8) {
-        statusEl.textContent = "Please enter at least 8 characters describing how we can help.";
-        statusEl.className = "err";
-        return;
-      }
-
       submitBtn.disabled = true;
-      submitBtn.textContent = "Sending...";
+      submitBtn.textContent = "Sending…";
+
+      const topic = document.getElementById("topic").value;
+      const summary = document.getElementById("subject-input").value.trim();
+      const data = new FormData(form);
+      data.append("subject", "[KomaBook] " + topic + ": " + summary);
 
       try {
-        const res = await fetch(SUPPORT_ENDPOINT, {
+        const res = await fetch("https://api.web3forms.com/submit", {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload),
+          body: data,
+          headers: { "Accept": "application/json" },
         });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok || !data.ok) {
-          throw new Error(data.error || "Unable to send right now.");
+        const json = await res.json();
+        if (res.ok && json.success) {
+          form.reset();
+          statusEl.textContent = "Thanks — your message has been sent. We'll reply to your email soon.";
+          statusEl.className = "ok";
+        } else {
+          throw new Error(json.message || "Unable to send right now.");
         }
-        form.reset();
-        const ref = data.reference ? ` (Ref: ${data.reference})` : "";
-        statusEl.textContent = `Message received${ref}. Thank you for contacting KomaBook Support.`;
-        statusEl.className = "ok";
       } catch (_err) {
-        statusEl.textContent = "Could not reach the support server right now. Please try again in a moment.";
+        statusEl.textContent = "Couldn't send right now. Please try again in a moment.";
         statusEl.className = "err";
       } finally {
         submitBtn.disabled = false;
