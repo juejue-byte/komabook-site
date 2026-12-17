@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KomaBook — Your Story in 8-Page Manga</title>
+  <style>
+    :root {
+      --paper: #FFFFFF;
+      --paper-soft: #F6F5F2;
+      --ink: #111111;
+      --muted: #555555;
+      --red: #D92B2B;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.6;
+      background-image: radial-gradient(rgba(17,17,17,0.06) 1.2px, transparent 1.2px);
+      background-size: 16px 16px;
+    }
+    .wrap { max-width: 780px; margin: 0 auto; padding: 32px 20px 64px; }
+    nav {
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 2px solid var(--ink); padding-bottom: 14px; margin-bottom: 32px;
+      flex-wrap: wrap; gap: 12px;
+    }
+    .brand { font-weight: 900; letter-spacing: 2px; font-size: 18px; text-decoration: none; color: var(--ink); }
+    .nav-links { display: flex; gap: 18px; font-weight: 700; font-size: 14px; }
+    .nav-links a { color: var(--ink); text-decoration: none; }
+    .nav-links a:hover { color: var(--red); }
+    .hero {
+      background: var(--paper); border: 2px solid var(--ink); border-radius: 8px;
+      box-shadow: 5px 5px 0 var(--ink); padding: 28px; margin-bottom: 24px;
+    }
+    .tag {
+      display: inline-block; background: var(--red); color: #FFF; font-size: 11px;
+      font-weight: 900; letter-spacing: 1.2px; padding: 4px 10px; border-radius: 4px;
+      margin-bottom: 12px;
+    }
+    h1 { font-size: 34px; font-weight: 900; line-height: 1.12; margin: 0 0 12px; }
+    p { color: var(--muted); margin: 0 0 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 24px; }
+    .card {
+      background: var(--paper-soft); border: 2px solid var(--ink); border-radius: 8px;
+      padding: 18px; text-decoration: none; color: var(--ink); display: block;
+    }
+    .card h2 { font-size: 18px; font-weight: 900; margin: 0 0 6px; }
+    .card p { font-size: 14px; margin: 0; }
+    .cta {
+      display: inline-block; background: var(--red); color: #FFF; font-weight: 800;
+      padding: 12px 20px; border-radius: 6px; border: 2px solid var(--ink);
+      text-decoration: none; box-shadow: 3px 3px 0 var(--ink);
+    }
+    footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid #DDD; font-size: 13px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="./index.html">KOMABOOK</a>
+      <div class="nav-links">
+        <a href="./privacy.html">Privacy</a>
+        <a href="./terms.html">Terms</a>
+        <a href="./support.html#contact">Support</a>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <span class="tag">IOS · 8-PAGE PERSONAL MANGA</span>
+      <h1>Your story, finished.</h1>
+      <p>Turn 1–2 selfies and five short answers into a finished 8-page black-and-white printed manga keepsake. See your character sheet and full Page 1 completely free before paying. Edit any speech bubble for free and export a flattened PDF or PNG.</p>
+      <a class="cta" href="./support.html#contact">Need Help? Contact Support</a>
+    </section>
+
+    <div class="grid">
+      <a class="card" href="./privacy.html">
+        <h2>Privacy Policy</h2>
+        <p>How we handle selfies (deleted within 24 hours), third-party AI partners, and permanent account deletion.</p>
+      </a>
+      <a class="card" href="./terms.html">
+        <h2>Terms of Use</h2>
+        <p>Non-expiring book credits, adult photo consent rules, and Apple Standard EULA terms.</p>
+      </a>
+      <a class="card" href="./support.html#contact">
+        <h2>Support &amp; FAQ</h2>
+        <p>Answers on credits, speech bubble editing, remakes, and our direct support contact form.</p>
+      </a>
+    </div>
+
+    <footer>
+      &copy; 2026 KomaBook. All rights reserved.
+    </footer>
+  </div>
+</body>
+</html>

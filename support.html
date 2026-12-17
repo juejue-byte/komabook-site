@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Support &amp; FAQ — KomaBook</title>
+  <style>
+    :root { --paper: #FFFFFF; --paper-soft: #F6F5F2; --ink: #111111; --muted: #555555; --red: #D92B2B; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif; background: var(--paper); color: var(--ink); line-height: 1.6; }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; }
+    nav { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--ink); padding-bottom: 14px; margin-bottom: 28px; }
+    .brand { font-weight: 900; letter-spacing: 2px; font-size: 18px; text-decoration: none; color: var(--ink); }
+    .nav-links { display: flex; gap: 18px; font-weight: 700; font-size: 14px; }
+    .nav-links a { color: var(--ink); text-decoration: none; }
+    h1 { font-size: 32px; font-weight: 900; margin: 0 0 8px; }
+    h2 { font-size: 22px; font-weight: 900; margin: 32px 0 12px; }
+    .faq-item { background: var(--paper-soft); border: 2px solid var(--ink); border-radius: 6px; padding: 14px 16px; margin-bottom: 12px; }
+    .faq-item strong { display: block; margin-bottom: 4px; font-size: 15px; }
+    .faq-item p { margin: 0; font-size: 14px; color: #333; }
+    .form-card { background: var(--paper); border: 2px solid var(--ink); border-radius: 8px; box-shadow: 5px 5px 0 var(--ink); padding: 22px; margin-top: 16px; }
+    label { display: block; font-size: 13px; font-weight: 800; margin: 14px 0 6px; text-transform: uppercase; letter-spacing: 0.6px; }
+    select, input, textarea {
+      width: 100%; padding: 12px; font-size: 15px; font-family: inherit;
+      border: 2px solid var(--ink); border-radius: 6px; background: var(--paper-soft); color: var(--ink);
+    }
+    textarea { min-height: 130px; resize: vertical; }
+    .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    button {
+      margin-top: 18px; width: 100%; min-height: 50px; background: var(--red); color: #FFF;
+      font-size: 16px; font-weight: 900; border: 2px solid var(--ink); border-radius: 6px;
+      box-shadow: 3px 3px 0 var(--ink); cursor: pointer;
+    }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    #form-status { margin-top: 14px; font-size: 14px; font-weight: 700; }
+    .ok { color: #166534; }
+    .err { color: var(--red); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="./index.html">KOMABOOK</a>
+      <div class="nav-links">
+        <a href="./privacy.html">Privacy</a>
+        <a href="./terms.html">Terms</a>
+        <a href="./support.html#contact">Support</a>
+      </div>
+    </nav>
+
+    <h1>KomaBook Support</h1>
+    <p style="color:var(--muted);">Quick answers to common questions, plus our direct support form below.</p>
+
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <strong>Do Book Credits expire or auto-renew?</strong>
+      <p>No. Book Credits are one-time App Store consumables. They never expire and never auto-renew.</p>
+    </div>
+    <div class="faq-item">
+      <strong>How do I edit speech bubble text?</strong>
+      <p>Tap any speech bubble on Page 1 or in the 8-page Reader to rewrite the dialogue for free, or drag the bubble anywhere on the page. Changes are saved automatically and baked into your PDF/PNG exports.</p>
+    </div>
+    <div class="faq-item">
+      <strong>How do I restore purchases or move books to a new iPhone?</strong>
+      <p>Open <strong>Library &amp; Settings</strong> in KomaBook, tap <strong>Restore Purchases</strong>, and optionally link <strong>Sign in with Apple</strong> so your saved books and credit balance stay backed up across devices.</p>
+    </div>
+    <div class="faq-item">
+      <strong>How do I delete my account and photos?</strong>
+      <p>Uploaded source photos are automatically deleted within 24 hours. To erase everything immediately, open <strong>Library &amp; Settings &rarr; Delete Account Permanently</strong>.</p>
+    </div>
+
+    <h2 id="contact">Contact Support</h2>
+    <div class="form-card">
+      <p style="margin-top:0;color:var(--muted);font-size:14px;">Send a message directly to the KomaBook support team. Include an optional reply email if you would like a response.</p>
+      <form id="support-form" novalidate>
+        <label for="category">Topic</label>
+        <select id="category" name="category" required>
+          <option value="book_issue">Book Generation or Export Issue</option>
+          <option value="billing_credits">Book Credits &amp; Purchases</option>
+          <option value="account_deletion">Account &amp; Privacy Request</option>
+          <option value="content_report">Safety / Content Report</option>
+          <option value="general">General Question</option>
+        </select>
+
+        <label for="message">How can we help?</label>
+        <textarea id="message" name="message" required minlength="8" maxlength="2500" placeholder="Describe your issue or question..."></textarea>
+
+        <label for="reply_email">Optional Reply Email</label>
+        <input id="reply_email" name="reply_email" type="email" autocomplete="email" placeholder="you@example.com" />
+
+        <!-- Honeypot spam trap: must remain empty -->
+        <div class="hp-field" aria-hidden="true">
+          <label for="website">Website</label>
+          <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <button id="submit-btn" type="submit">Send Support Message</button>
+        <div id="form-status" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Update SUPABASE_URL after deploying the komabook-prod Supabase project
+    const SUPPORT_ENDPOINT = window.KOMABOOK_SUPPORT_ENDPOINT || "https://YOUR_PROJECT_REF.supabase.co/functions/v1/support-contact";
+
+    const form = document.getElementById("support-form");
+    const statusEl = document.getElementById("form-status");
+    const submitBtn = document.getElementById("submit-btn");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      statusEl.textContent = "";
+      statusEl.className = "";
+
+      const payload = {
+        category: document.getElementById("category").value,
+        message: document.getElementById("message").value.trim(),
+        reply_email: document.getElementById("reply_email").value.trim(),
+        website: document.getElementById("website").value.trim(),
+      };
+
+      if (payload.message.length < 8) {
+        statusEl.textContent = "Please enter at least 8 characters describing how we can help.";
+        statusEl.className = "err";
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending...";
+
+      try {
+        const res = await fetch(SUPPORT_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) {
+          throw new Error(data.error || "Unable to send right now.");
+        }
+        form.reset();
+        const ref = data.reference ? ` (Ref: ${data.reference})` : "";
+        statusEl.textContent = `Message received${ref}. Thank you for contacting KomaBook Support.`;
+        statusEl.className = "ok";
+      } catch (_err) {
+        statusEl.textContent = "Could not reach the support server right now. Please try again in a moment.";
+        statusEl.className = "err";
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Send Support Message";
+      }
+    });
+  </script>
+</body>
+</html>
