@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Support &amp; FAQ — KomaBook</title>
+  <title>Support &amp; FAQ — Tankobo</title>
   <style>
     :root { --paper: #FFFFFF; --paper-soft: #F6F5F2; --ink: #111111; --muted: #555555; --red: #D92B2B; }
     * { box-sizing: border-box; }
@@ -40,7 +40,7 @@
 <body>
   <div class="wrap">
     <nav>
-      <a class="brand" href="./index.html">KOMABOOK</a>
+      <a class="brand" href="./index.html">TANKOBO</a>
       <div class="nav-links">
         <a href="./privacy.html">Privacy</a>
         <a href="./terms.html">Terms</a>
@@ -48,7 +48,7 @@
       </div>
     </nav>
 
-    <h1>KomaBook Support</h1>
+    <h1>Tankobo Support</h1>
     <p style="color:var(--muted);">Quick answers to common questions, plus our direct support form below.</p>
 
     <h2>Frequently Asked Questions</h2>
@@ -62,7 +62,7 @@
     </div>
     <div class="faq-item">
       <strong>How do I restore purchases or move books to a new iPhone?</strong>
-      <p>Open <strong>Library &amp; Settings</strong> in KomaBook, tap <strong>Restore Purchases</strong>, and optionally link <strong>Sign in with Apple</strong> so your saved books and credit balance stay backed up across devices.</p>
+      <p>Open <strong>Library &amp; Settings</strong> in Tankobo, tap <strong>Restore Purchases</strong>, and optionally link <strong>Sign in with Apple</strong> so your saved books and credit balance stay backed up across devices.</p>
     </div>
     <div class="faq-item">
       <strong>How do I delete my account and photos?</strong>
@@ -71,11 +71,11 @@
 
     <h2 id="contact">Contact Support</h2>
     <div class="form-card">
-      <p style="margin-top:0;color:var(--muted);font-size:14px;">Send a message directly to the KomaBook support team. Include an optional reply email if you would like a response.</p>
+      <p style="margin-top:0;color:var(--muted);font-size:14px;">Send a message directly to the Tankobo support team. Include an optional reply email if you would like a response.</p>
       <form id="support-form" action="https://api.web3forms.com/submit" method="POST">
         <input type="hidden" name="access_key" value="22474bc3-3b7b-4eb6-ac8c-f58f72166434" />
-        <input type="hidden" name="from_name" value="KomaBook Support" />
-        <input type="hidden" name="app" value="KomaBook (iOS)" />
+        <input type="hidden" name="from_name" value="Tankobo Support" />
+        <input type="hidden" name="app" value="Tankobo (iOS)" />
         <input type="checkbox" name="botcheck" style="display:none;" tabindex="-1" autocomplete="off" />
 
         <label for="email">Your Email (so we can reply)</label>
@@ -117,7 +117,7 @@
       const topic = document.getElementById("topic").value;
       const summary = document.getElementById("subject-input").value.trim();
       const data = new FormData(form);
-      data.append("subject", "[KomaBook] " + topic + ": " + summary);
+      data.append("subject", "[Tankobo] " + topic + ": " + summary);
 
       try {
         const res = await fetch("https://api.web3forms.com/submit", {
