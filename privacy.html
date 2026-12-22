@@ -33,44 +33,45 @@
     </nav>
 
     <h1>Privacy Policy</h1>
-    <div class="updated">Effective Date: December 18, 2026</div>
+    <div class="updated">Effective Date: December 21, 2026</div>
 
-    <p>Tankobo respects your privacy. This policy explains what data Tankobo collects, how third-party AI partners process your photos and story answers, how long we retain data, and how you can permanently delete your account.</p>
+    <p>Tankobo respects your privacy. This policy explains what data Tankobo collects, how third-party AI partners process your photos and story selections, how automated safety moderation works, how long we retain data, and how you can permanently delete your account.</p>
 
     <h2>1. On-Device Data</h2>
-    <p>Tankobo stores your local reading preferences, draft answers, cached book library metadata, and consent status on your iPhone using Apple's standard local storage (<code>UserDefaults</code>) and iOS Keychain for session tokens.</p>
+    <p>Tankobo stores your local reading preferences, cached book library metadata, locally cached manga page images, and consent status on your iPhone using Apple's standard local storage (<code>UserDefaults</code>, app cache directory) and iOS Keychain for session tokens.</p>
 
-    <h2>2. Backend, Account &amp; Notifications</h2>
+    <h2>2. Backend, Private Library &amp; Notifications</h2>
     <ul>
-      <li><strong>Anonymous Session &amp; Optional Sign in with Apple:</strong> Tankobo creates an anonymous account automatically via Supabase so you can try Page 1 without creating a login. You may optionally link Sign in with Apple to back up books and credits across devices.</li>
+      <li><strong>Anonymous Session &amp; Optional Sign in with Apple:</strong> Tankobo creates an anonymous account automatically via Supabase so you can preview your character sheet and Page 1 without creating a login. You may optionally link Sign in with Apple to back up your private library and Book Credits across devices.</li>
+      <li><strong>Strictly Private Content:</strong> Generated manga books are stored in private, user-scoped storage protected by Row-Level Security (RLS) and short-lived signed URLs. Tankobo has no public feed, discovery, or user-to-user sharing—other users cannot view your library or generated pages.</li>
       <li><strong>Push Notifications:</strong> If you grant permission after unlocking a book, we store your Apple Push Notification (APNs) device token solely to notify you when all 8 pages finish rendering.</li>
       <li><strong>No Cross-App Tracking:</strong> Tankobo does not use the advertising identifier (IDFA) and does not track you across other companies' apps or websites (<code>NSPrivacyTracking = false</code>).</li>
     </ul>
 
-    <h2>3. Third-Party AI Processing &amp; Explicit Consent</h2>
+    <h2>3. Third-Party AI Processing, Safety Moderation &amp; Explicit Consent</h2>
     <div class="box">
-      Before any photo or story text leaves your iPhone, Tankobo asks for your explicit one-time consent and names the AI providers involved:
+      Before any photo or optional story note leaves your iPhone, Tankobo asks for your explicit one-time consent and names the AI providers involved:
       <ul>
-        <li><strong>OpenRouter:</strong> Rendering your black-and-white manga character sheet, 8-page story script, and 8 manga pages via hosted generative models.</li>
-        <li><strong>OpenAI:</strong> Automated safety moderation of answers and photos to keep generated content safe.</li>
+        <li><strong>OpenRouter (Google Gemini models):</strong> Renders your black-and-white manga character sheet, 8-page story script, and 8 manga pages, and performs vision/text safety screening.</li>
+        <li><strong>OpenAI (<code>omni-moderation-latest</code>):</strong> Performs automated multimodal safety moderation of optional story notes, uploaded reference photos, and generated manga pages before delivery.</li>
       </ul>
-      If you upload a photo of another person, you must confirm that you have their permission and that everyone pictured is an adult (18+).
+      If you upload a photo of another person, you must confirm that you have their permission and that everyone pictured is an adult (18+). Moderation block events (stage, category, provider, action taken—never raw uploaded photos) and user-submitted safety reports are logged to enforce our safety policy and review reports within 24 hours.
     </div>
 
     <h2>4. Data Retention (24-Hour Source Photo Deletion)</h2>
     <ul>
-      <li><strong>Uploaded Source Photos:</strong> Deleted automatically from our private storage within <strong>24 hours</strong> of upload.</li>
-      <li><strong>Generated Manga Character Sheet &amp; Pages:</strong> Retained in your private account storage so your book remains readable and page remakes stay visually consistent, until you delete your account.</li>
+      <li><strong>Uploaded Source Photos:</strong> Deleted immediately after you approve your character sheet, and automatically purged from private storage within <strong>24 hours</strong> of upload. Blocked photos are rejected in memory and never saved to storage.</li>
+      <li><strong>Generated Manga Character Sheet &amp; Pages:</strong> Retained in your private account storage so your book remains readable in your Library until you report/remove it or delete your account.</li>
     </ul>
 
     <h2>5. Purchases, Book Credits &amp; Paywall Analytics</h2>
-    <p>All payments are processed securely by Apple through the App Store (StoreKit 2). Tankobo uses Superwall to present paywalls and measure paywall performance using purchase history, in-app paywall interaction events (such as paywall views and placement triggers), and anonymous device identifiers (IDFV) for app functionality and analytics — without cross-app ad tracking or sharing personal contact details. Signed App Store transactions are verified on our backend to maintain your non-expiring book credit ledger, and we never see or store your payment card details.</p>
+    <p>All payments are processed securely by Apple through the App Store (StoreKit 2). Tankobo uses Superwall to present paywalls and measure paywall performance using purchase history, in-app paywall interaction events (such as paywall views and placement triggers), and anonymous device identifiers (IDFV) for app functionality and analytics—without cross-app ad tracking or sharing personal contact details. Signed App Store transactions are verified cryptographically on our backend to maintain your non-expiring Book Credit ledger, and we never see or store your payment card details.</p>
 
     <h2>6. Your Choices &amp; Permanent Account Deletion</h2>
-    <p>You can permanently delete your account at any time inside the app: open <strong>Library &amp; Settings &rarr; Delete Account Permanently</strong>. This immediately erases your account, uploaded photos, character sheets, manga books, and local device state. Deleting your account does not cancel any unrelated Apple subscriptions; manage Apple purchases at <a href="https://apps.apple.com/account/subscriptions" target="_blank" rel="noopener">apps.apple.com/account/subscriptions</a>.</p>
+    <p>You can permanently delete your account at any time inside the app: open <strong>Library &rarr; Settings &rarr; Delete Account Permanently</strong>. This immediately erases your account, uploaded photos, character sheets, manga books, and local device state. Deleting your account does not cancel any unrelated Apple subscriptions; manage Apple purchases at <a href="https://apps.apple.com/account/subscriptions" target="_blank" rel="noopener">apps.apple.com/account/subscriptions</a>.</p>
 
     <h2>7. Support Requests &amp; Contact</h2>
-    <p>If you have privacy questions or requests, please reach us using our secure web contact form at <a href="./support.html#contact">Tankobo Support Contact Form</a>.</p>
+    <p>If you have privacy questions, safety concerns, or deletion requests, please reach us using our secure web contact form at <a href="./support.html#contact">Tankobo Support Contact Form</a>.</p>
   </div>
 </body>
 </html>
